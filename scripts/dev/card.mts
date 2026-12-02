@@ -1,0 +1,14 @@
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import { mkdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+const [outDir, statsFile] = process.argv.slice(2);
+mkdirSync(outDir, { recursive: true });
+const serveUrl = await bundle({ entryPoint: path.resolve("src/video/index.ts") });
+const base = await selectComposition({ serveUrl, id: "card" });
+const stats = statsFile ? JSON.parse(readFileSync(statsFile, "utf8")) : (base.defaultProps as any).stats;
+const inputProps = { stats };
+const composition = await selectComposition({ serveUrl, id: "card", inputProps, chromiumOptions: { gl: "angle" } });
+const output = path.join(outDir, "card.png");
+await renderStill({ serveUrl, composition, frame: composition.durationInFrames - 1, output, inputProps, chromiumOptions: { gl: "angle" } });
+console.log(output);

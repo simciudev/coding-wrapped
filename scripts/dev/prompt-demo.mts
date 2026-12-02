@@ -1,0 +1,10 @@
+Object.defineProperty(process.stdout, "isTTY", { value: true });
+Object.defineProperty(process.stdin, "isTTY", { value: true });
+(process.stdin as any).setRawMode = () => process.stdin;
+const { select } = await import("../../src/cli/prompt");
+const { rendererChoices } = await import("../../src/cli/browser");
+const press = (name: string, delay: number) => setTimeout(() => process.stdin.emit("keypress", undefined, { name }), delay);
+press("down", 100); press("up", 200); press("down", 300); press("return", 400);
+const picked = await select("How should it render?", rendererChoices(2359, 2));
+console.log("picked:", JSON.stringify(picked));
+process.exit(0);

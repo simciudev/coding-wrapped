@@ -1,0 +1,70 @@
+{
+  "name": "coding-wrapped",
+  "version": "0.1.0",
+  "description": "Your year in code, as a Wrapped-style video. GitHub + every AI coding tool, rendered to MP4 in dark and light.",
+  "type": "module",
+  "bin": {
+    "coding-wrapped": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "build",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "studio": "remotion studio src/video/index.ts",
+    "build:cli": "tsup",
+    "build:video": "remotion bundle src/video/index.ts --out-dir build && node scripts/build/slim-build.mjs build",
+    "build": "npm run build:cli && npm run build:video",
+    "collect": "tsx src/cli/index.ts collect",
+    "dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "demo": "tsx src/cli/index.ts --demo --out out/demo",
+    "music": "tsx scripts/assets/music.mts",
+    "promo": "remotion render src/video/index.ts promo out/promo.mp4",
+    "readme:images": "tsx scripts/assets/readme-images.mts",
+    "stills": "tsx scripts/dev/stills.mts"
+  },
+  "keywords": [
+    "wrapped",
+    "github",
+    "claude-code",
+    "codex",
+    "cursor",
+    "remotion",
+    "dither"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@remotion/renderer": "4.0.548",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "@remotion/transitions": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "author": "Szymon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simciudev/coding-wrapped.git"
+  },
+  "homepage": "https://github.com/simciudev/coding-wrapped#readme",
+  "bugs": {
+    "url": "https://github.com/simciudev/coding-wrapped/issues"
+  }
+}
