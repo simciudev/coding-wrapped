@@ -1,6 +1,6 @@
 {
   "name": "coding-wrapped",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Your year in code, as a Wrapped-style story video. GitHub and every AI coding tool, rendered to MP4 on your machine.",
   "type": "module",
   "bin": {
